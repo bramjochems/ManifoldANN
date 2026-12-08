@@ -1,0 +1,141 @@
+# Fashion-MNIST dataset configuration
+dataset: fashion-mnist-784-euclidean
+metric: euclidean
+n_train: 10000
+n_test: 1000
+
+algorithms:
+  MANN-BruteForce: {}
+
+  MANN-LSH:
+    n_tables: 20
+    hash_length: 10
+
+  # MANN-HNSW-heuristic:
+  #   M: 16
+  #   ef_construction: 200
+  #   ef_search: 50
+  #   neighbor_policy: heuristic
+
+  MANN-HNSW-diversified:
+    M: 16
+    ef_construction: 200
+    ef_search: 50
+    neighbor_policy: diversified
+
+  MANN-IVF-HNSW:
+    nlist: 8
+    routing_k: 2
+    M: 16
+    ef_construction: 200
+    ef_search: 64
+    neighbor_policy: diversified
+  MANN-IVF-Flat:
+    nlist: 100
+    nprobe: 10
+
+  MANN-KDTree:
+    axis_selector: variance
+
+  # MANN-NNDescent-pruned-continuous:
+  #   k: 32
+  #   max_iterations: 5
+  #   convergence_threshold: 0.01
+  #   sample_rate: 0.5
+  #   symmetry_policy: pruned
+  #   apply_symmetry_continuously: true
+  #   ef_search: 64
+
+  MANN-NNDescent-pruned-deferred:
+    k: 32
+    max_iterations: 15
+    convergence_threshold: 0.01
+    sample_rate: 1.0
+    symmetry_policy: pruned
+    apply_symmetry_continuously: false
+    ef_search: 64
+    threaded: true
+    init: rptree
+
+  MANN-NNDescent-full-continuous:
+    k: 32
+    max_iterations: 15
+    convergence_threshold: 0.01
+    sample_rate: 1.0
+    symmetry_policy: full
+    apply_symmetry_continuously: true
+    ef_search: 64
+    threaded: true
+    init: rptree
+
+  MANN-NNDescent-full-deferred:
+    k: 32
+    max_iterations: 15
+    convergence_threshold: 0.01
+    sample_rate: 1.0
+    symmetry_policy: full
+    apply_symmetry_continuously: false
+    ef_search: 64
+    threaded: true
+    init: rptree
+
+  Annoy:
+    n_trees: 100
+
+  HNSWlib:
+    M: 16
+    ef_construction: 200
+    ef_search: 50
+
+  FAISS-IVF:
+    nlist: 100
+    nprobe: 10
+
+  SciPy-KDTree:
+    leafsize: 32
+
+  PyNNDescent:
+    n_neighbors: 30
+    diversify_prob: 1.0
+    pruning_degree_multiplier: 1.5
+
+  NearestNeighbors-KDTree:
+    leafsize: 10
+
+  HNSW-jl:
+    M: 16
+    ef_construction: 200
+    ef: 50
+
+
+  NearestNeighborDescent-jl:
+    k: 32
+    max_iterations: 15
+    sample_rate: 1.0
+    precision: 0.01
+    max_candidates: 64
+
+# Comparable groups: cross-library configs that are intended to be
+# apples-to-apples (same algorithm class, comparable parameters). The
+# harness validates that recall ranges overlap across the group and
+# emits a head-to-head CSV per group (one row per algorithm at the
+# configured params — not a Pareto frontier).
+# Mismatched recall ranges trigger a loud warning. Add/remove members
+# as relevant.
+comparable_groups:
+  HNSW:
+    members:
+      - MANN-HNSW-diversified
+      - HNSWlib
+      - HNSW-jl
+  KDTree:
+    members:
+      - MANN-KDTree
+      - SciPy-KDTree
+      - NearestNeighbors-KDTree
+  NNDescent:
+    members:
+      - MANN-NNDescent-pruned-deferred
+      - MANN-NNDescent-full-deferred
+      - NearestNeighborDescent-jl
+      - PyNNDescent

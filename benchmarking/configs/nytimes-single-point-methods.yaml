@@ -1,0 +1,15 @@
+# Auto-generated thesis shard config
+dataset: nytimes-256-angular
+metric: angular
+n_train: 0
+n_test: 0
+
+algorithms:
+  MANN-IVF-HNSW:
+    build:
+      nlist: 64
+      routing_k: 8
+      M: 16
+      ef_construction: 200
+      ef_search: 64
+      neighbor_policy: diversified

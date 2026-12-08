@@ -1,0 +1,13 @@
+# Auto-generated thesis shard config
+dataset: sift-128-euclidean
+metric: euclidean
+n_train: 0
+n_test: 0
+
+algorithms:
+  MANN-KDTree:
+    build:
+      axis_selector: variance
+  SciPy-KDTree:
+    build:
+      leafsize: 32

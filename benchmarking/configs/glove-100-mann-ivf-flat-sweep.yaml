@@ -1,0 +1,11 @@
+dataset: glove-100-angular
+metric: angular
+n_train: 0
+n_test: 0
+
+algorithms:
+  MANN-IVF-Flat:
+    build:
+      nlist: [64, 256, 1024]
+    query_sweep:
+      nprobe: [1, 2, 4, 8, 16, 32, 64, 96, 128]
