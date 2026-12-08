@@ -12,7 +12,10 @@ using LinearAlgebra
 using Hungarian
 using OptimalTransport
 using Clp
-using JuMP
+# Only the names the LP reference path needs: a bare `using JuMP` would also
+# bring in JuMP's `node_count`, which clashes with the HNSW one.
+using JuMP: JuMP, Model, set_silent, @variable, @constraint, @objective, optimize!,
+    termination_status, objective_value, OPTIMAL, Min
 
 # ============================================================================
 # Optimal Transport Solver Interface
@@ -414,7 +417,6 @@ curvature = compute_curvature(solver, edge_view, dist_fn)  # Slow!
 struct LPReferenceSolver <: AbstractOTSolver end
 
 # Import the old LP implementation (keep as-is for reference)
-using JuMP
 using HiGHS
 
 function compute_curvature(

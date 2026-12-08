@@ -10,9 +10,11 @@ ManifoldANN provides approximate nearest-neighbour (ANN) indices, geometry-aware
 pkg> add https://github.com/bramjochems/ManifoldANN
 ```
 
+The first install precompiles about 190 dependencies (the LP and optimal-transport solvers among them) and takes a few minutes.
+
 ## Quick start
 
-Estimate a geodesic distance on a Swiss roll, weighting each kNN edge with the curvature-free symmetric estimator (`CurvatureFreeSymmetric`, (4·d_E − d_T)/3 with d_T the mean of the two tangent-projected lengths). Adapted from `docs/examples/geodesic/05-edge-geodesic-estimators.jl`; not run against this README, since it was written without a Julia install at hand.
+Estimate a geodesic distance on a Swiss roll, weighting each kNN edge with the curvature-free symmetric estimator (`CurvatureFreeSymmetric`, (4·d_E − d_T)/3 with d_T the mean of the two tangent-projected lengths). Adapted from `docs/examples/geodesic/05-edge-geodesic-estimators.jl`.
 
 ```julia
 using ManifoldANN, Random
